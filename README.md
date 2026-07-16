@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RistoCash - Application d'Épargne Collective
 
 Application mobile de tontine digitale pour l'Afrique centrale (Congo-Brazzaville, RDC), construite avec Expo et React Native.
@@ -182,3 +183,6 @@ Toutes les données sont mockées dans le dossier `mocks/` avec des noms congola
 ## 📄 Licence
 
 Ce projet est une démonstration technique pour RistoCash.
+=======
+# Risto-cash
+>>>>>>> ced0a7440806f2234f0c9c3835675caa4e8e011a
