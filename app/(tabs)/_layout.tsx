@@ -1,7 +1,8 @@
 import { Tabs } from 'expo-router';
-import { View } from 'react-native';
+import { View, Text, Platform } from 'react-native';
 import { colors } from '../../constants/colors';
 import { fonts } from '../../constants/typography';
+import { Home, Wallet, Bell, User } from 'lucide-react-native';
 
 export default function TabsLayout() {
   return (
@@ -19,7 +20,7 @@ export default function TabsLayout() {
           paddingTop: 8,
         },
         tabBarLabelStyle: {
-          fontFamily: fonts.dmSans.medium,
+          fontFamily: Platform.OS === 'web' ? 'Arial' : fonts.dmSans.medium,
           fontSize: 12,
           fontWeight: '500',
         },
@@ -30,9 +31,7 @@ export default function TabsLayout() {
         options={{
           title: 'Accueil',
           tabBarIcon: ({ color, size }) => (
-            <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: size * 0.6 }}>🏠</Text>
-            </View>
+            <Home size={size * 0.7} color={color} strokeWidth={2} />
           ),
         }}
       />
@@ -41,9 +40,7 @@ export default function TabsLayout() {
         options={{
           title: 'Tontines',
           tabBarIcon: ({ color, size }) => (
-            <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: size * 0.6 }}>💰</Text>
-            </View>
+            <Wallet size={size * 0.7} color={color} strokeWidth={2} />
           ),
         }}
       />
@@ -52,9 +49,7 @@ export default function TabsLayout() {
         options={{
           title: 'Notifications',
           tabBarIcon: ({ color, size }) => (
-            <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: size * 0.6 }}>🔔</Text>
-            </View>
+            <Bell size={size * 0.7} color={color} strokeWidth={2} />
           ),
         }}
       />
@@ -63,9 +58,7 @@ export default function TabsLayout() {
         options={{
           title: 'Profil',
           tabBarIcon: ({ color, size }) => (
-            <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: size * 0.6 }}>👤</Text>
-            </View>
+            <User size={size * 0.7} color={color} strokeWidth={2} />
           ),
         }}
       />

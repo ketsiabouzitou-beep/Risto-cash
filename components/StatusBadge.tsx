@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { PaymentStatus } from '../types';
 import { colors } from '../constants/colors';
 import { fonts } from '../constants/typography';
+import { Check, Clock, AlertTriangle, Ban } from 'lucide-react-native';
 
 interface StatusBadgeProps {
   status: PaymentStatus;
@@ -17,35 +18,35 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
           label: 'À jour',
           backgroundColor: colors.surface2,
           textColor: colors.greenDark,
-          icon: '✓',
+          icon: <Check size={size === 'sm' ? 12 : 14} color={colors.greenDark} />,
         };
       case 'en_retard':
         return {
           label: 'En retard',
           backgroundColor: '#FFF8E6',
           textColor: colors.yellow,
-          icon: '⏰',
+          icon: <Clock size={size === 'sm' ? 12 : 14} color={colors.yellow} />,
         };
       case 'penalise':
         return {
           label: 'Pénalisé',
           backgroundColor: '#FFE6E6',
           textColor: colors.redSoft,
-          icon: '⚠️',
+          icon: <AlertTriangle size={size === 'sm' ? 12 : 14} color={colors.redSoft} />,
         };
       case 'bloque':
         return {
           label: 'Bloqué',
           backgroundColor: '#FFCCCC',
           textColor: colors.redSoft,
-          icon: '🚫',
+          icon: <Ban size={size === 'sm' ? 12 : 14} color={colors.redSoft} />,
         };
       default:
         return {
           label: status,
           backgroundColor: colors.surface2,
           textColor: colors.textMuted,
-          icon: '',
+          icon: null,
         };
     }
   };
@@ -56,8 +57,13 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
   
   return (
     <View style={[styles.container, { backgroundColor: config.backgroundColor, paddingHorizontal: padding, paddingVertical: padding / 2 }]}>
+      {config.icon ? (
+        <View style={styles.iconContainer}>
+          {config.icon}
+        </View>
+      ) : null}
       <Text style={[styles.text, { color: config.textColor, fontSize }]}>
-        {config.icon} {config.label}
+        {config.label}
       </Text>
     </View>
   );
@@ -67,6 +73,12 @@ const styles = StyleSheet.create({
   container: {
     borderRadius: 12,
     alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  iconContainer: {
+    marginRight: 2,
   },
   text: {
     fontFamily: fonts.dmSans.medium,

@@ -6,6 +6,9 @@ import { colors } from '../../constants/colors';
 import { fonts } from '../../constants/typography';
 import { PrimaryButton } from '../../components/PrimaryButton';
 import { SecondaryButton } from '../../components/SecondaryButton';
+import { IconButton } from '../../components/IconButton';
+import { handleBack } from '../../utils/navigation';
+import { Wallet, Briefcase, Users, BookOpen } from 'lucide-react-native';
 
 export default function CreateTontineScreen() {
   const router = useRouter();
@@ -24,10 +27,10 @@ export default function CreateTontineScreen() {
   const [maxMembers, setMaxMembers] = useState('10');
   
   const themes = [
-    { id: 'epargne', label: 'Épargne', icon: '💰' },
-    { id: 'business', label: 'Business', icon: '💼' },
-    { id: 'famille', label: 'Famille', icon: '👨‍👩‍👧‍👦' },
-    { id: 'education', label: 'Éducation', icon: '📚' },
+    { id: 'epargne', label: 'Épargne', icon: <Wallet size={24} color={colors.greenDark} /> },
+    { id: 'business', label: 'Business', icon: <Briefcase size={24} color={colors.greenDark} /> },
+    { id: 'famille', label: 'Famille', icon: <Users size={24} color={colors.greenDark} /> },
+    { id: 'education', label: 'Éducation', icon: <BookOpen size={24} color={colors.greenDark} /> },
   ];
   
   const frequencies = [
@@ -52,11 +55,11 @@ export default function CreateTontineScreen() {
     }
   };
 
-  const handleBack = () => {
+  const handleBackStep = () => {
     if (step > 1) {
       setStep(step - 1);
     } else {
-      router.back();
+      handleBack(router);
     }
   };
 
@@ -86,7 +89,7 @@ export default function CreateTontineScreen() {
     <View style={styles.container}>
       <ScrollView style={styles.content}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={handleBack}>
+          <TouchableOpacity onPress={handleBackStep}>
             <Text style={styles.backIcon}>‹</Text>
           </TouchableOpacity>
           <Text style={styles.title}>Créer une tontine</Text>
@@ -249,12 +252,12 @@ export default function CreateTontineScreen() {
         <View style={styles.buttons}>
           {step < 3 ? (
             <>
-              <SecondaryButton title="Retour" onPress={handleBack} />
+              <SecondaryButton title="Retour" onPress={handleBackStep} />
               <PrimaryButton title="Suivant" onPress={handleNext} />
             </>
           ) : (
             <>
-              <SecondaryButton title="Retour" onPress={handleBack} />
+              <SecondaryButton title="Retour" onPress={handleBackStep} />
               <PrimaryButton title="Créer la tontine" onPress={handleCreate} loading={loading} />
             </>
           )}

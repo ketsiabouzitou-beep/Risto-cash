@@ -8,6 +8,7 @@ import { fonts } from '../../constants/typography';
 import { AmountText } from '../../components/AmountText';
 import { PrimaryButton } from '../../components/PrimaryButton';
 import { IconButton } from '../../components/IconButton';
+import { handleBack } from '../../utils/navigation';
 
 export default function PayCotisationScreen() {
   const router = useRouter();
@@ -37,7 +38,7 @@ export default function PayCotisationScreen() {
     <View style={styles.container}>
       <ScrollView style={styles.content}>
         <View style={styles.header}>
-          <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => router.back()} />
+          <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => handleBack(router)} />
           <Text style={styles.title}>Payer une cotisation</Text>
           <View style={{ width: 44 }} />
         </View>

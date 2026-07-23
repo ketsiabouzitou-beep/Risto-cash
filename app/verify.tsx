@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
-import { authService } from '../../services/authService';
-import { useStore } from '../../store/useStore';
-import { colors } from '../../constants/colors';
-import { fonts } from '../../constants/typography';
-import { PrimaryButton } from '../../components/PrimaryButton';
+import { authService } from '../services/authService';
+import { useStore } from '../store/useStore';
+import { colors } from '../constants/colors';
+import { fonts } from '../constants/typography';
+import { PrimaryButton } from '../components/PrimaryButton';
 
 export default function VerifyScreen() {
   const router = useRouter();
@@ -24,7 +24,7 @@ export default function VerifyScreen() {
     try {
       await authService.verifyOTP({ phone: user?.phone || '', code });
       setAuthenticated(true);
-      router.replace('/(tabs)');
+      router.replace('/(tabs)/index');
     } catch (error) {
       Alert.alert('Erreur', 'Code invalide');
     } finally {

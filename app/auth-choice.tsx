@@ -1,10 +1,11 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
-import { colors } from '../../constants/colors';
-import { fonts } from '../../constants/typography';
-import { PrimaryButton } from '../../components/PrimaryButton';
-import { SecondaryButton } from '../../components/SecondaryButton';
+import { colors } from '../constants/colors';
+import { fonts } from '../constants/typography';
+import { PrimaryButton } from '../components/PrimaryButton';
+import { SecondaryButton } from '../components/SecondaryButton';
+import { Wallet } from 'lucide-react-native';
 
 export default function AuthChoice() {
   const router = useRouter();
@@ -12,7 +13,7 @@ export default function AuthChoice() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.logo}>💰</Text>
+        <Wallet size={80} color={colors.greenDark} style={styles.logo} />
         <Text style={styles.title}>RistoCash</Text>
         <Text style={styles.subtitle}>Bienvenue sur votre plateforme d'épargne collective</Text>
       </View>
@@ -20,11 +21,11 @@ export default function AuthChoice() {
       <View style={styles.buttons}>
         <PrimaryButton 
           title="Créer un compte" 
-          onPress={() => router.push('/(auth)/signup')}
+          onPress={() => router.push('signup')}
         />
         <SecondaryButton 
           title="Se connecter" 
-          onPress={() => router.push('/(auth)/login')}
+          onPress={() => router.push('login')}
         />
       </View>
 

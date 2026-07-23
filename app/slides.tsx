@@ -1,27 +1,28 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useStore } from '../../store/useStore';
-import { colors } from '../../constants/colors';
-import { fonts } from '../../constants/typography';
-import { PrimaryButton } from '../../components/PrimaryButton';
+import { useStore } from '../store/useStore';
+import { colors } from '../constants/colors';
+import { fonts } from '../constants/typography';
+import { PrimaryButton } from '../components/PrimaryButton';
+import { Handshake, Shield, TrendingUp } from 'lucide-react-native';
 
 const slides = [
   {
     id: 1,
-    icon: '🤝',
+    icon: <Handshake size={80} color={colors.greenDark} />,
     title: 'Épargnez ensemble',
     description: 'Rejoignez des tontines de confiance avec votre communauté. Cotisations régulières et tours de rotation transparents.',
   },
   {
     id: 2,
-    icon: '📊',
+    icon: <TrendingUp size={80} color={colors.greenDark} />,
     title: 'Score de fiabilité',
     description: 'Un système de score basé sur votre historique de paiements. Plus votre score est élevé, plus vous êtes fiable.',
   },
   {
     id: 3,
-    icon: '🔒',
+    icon: <Shield size={80} color={colors.greenDark} />,
     title: '100% sécurisé',
     description: 'Vos fonds sont protégés par notre système de caution numérique. Transactions traçables et historique complet.',
   },
@@ -37,13 +38,13 @@ export default function OnboardingSlides() {
       setCurrentIndex(currentIndex + 1);
     } else {
       setOnboarded(true);
-      router.replace('/(auth)');
+      router.replace('auth-choice');
     }
   };
 
   const handleSkip = () => {
     setOnboarded(true);
-    router.replace('/(auth)');
+    router.replace('auth-choice');
   };
 
   const currentSlide = slides[currentIndex];

@@ -5,18 +5,19 @@ import { colors } from '../../constants/colors';
 import { fonts } from '../../constants/typography';
 import { LiveDrawAnimation } from '../../components/LiveDrawAnimation';
 import { IconButton } from '../../components/IconButton';
+import { handleBack } from '../../utils/navigation';
 
 export default function DrawScreen() {
   const router = useRouter();
 
   const handleDrawComplete = (result: string) => {
-    router.back();
+    handleBack(router);
   };
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => router.back()} />
+        <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => handleBack(router)} />
         <Text style={styles.title}>Tirage aléatoire</Text>
         <View style={{ width: 44 }} />
       </View>

@@ -12,18 +12,19 @@ import { MemberRow } from '../../components/MemberRow';
 import { StatusBadge } from '../../components/StatusBadge';
 import { IconButton } from '../../components/IconButton';
 import { ListSkeleton } from '../../components/Skeleton';
+import { Bell, Plus, Link, CreditCard } from 'lucide-react-native';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { user, tontines, setTontines, setLoading } = useStore();
-  const [loading, setLoadingLocal] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     loadTontines();
   }, []);
 
   const loadTontines = async () => {
-    setLoadingLocal(true);
+    setIsLoading(true);
     setLoading(true);
     try {
       const data = await tontineService.getTontines();
@@ -31,7 +32,7 @@ export default function HomeScreen() {
     } catch (error) {
       Alert.alert('Erreur', 'Impossible de charger les tontines');
     } finally {
-      setLoadingLocal(false);
+      setIsLoading(false);
       setLoading(false);
     }
   };
@@ -48,7 +49,7 @@ export default function HomeScreen() {
     { id: '2', name: 'Pierre Moukoko', status: 'penalise' as const },
   ];
 
-  if (loadingLocal) {
+  if (isLoading) {
     return (
       <View style={styles.container}>
         <ScrollView style={styles.content}>
@@ -68,10 +69,10 @@ export default function HomeScreen() {
         <View style={styles.header}>
           <View style={styles.headerTop}>
             <View>
-              <Text style={styles.greeting}>Bonjour, {user?.name?.split(' ')[0]} 👋</Text>
+              <Text style={styles.greeting}>Bonjour, {user?.name?.split(' ')[0]}</Text>
               <Text style={styles.subtitle}>Voici le résumé de vos tontines</Text>
             </View>
-            <IconButton icon={<Text style={styles.icon}>🔔</Text>} onPress={() => router.push('/(tabs)/notifications')} />
+            <IconButton icon={<Bell size={24} color={colors.greenDark} />} onPress={() => router.push('/(tabs)/notifications')} />
           </View>
         </View>
 
@@ -81,21 +82,21 @@ export default function HomeScreen() {
             style={styles.actionButton}
             onPress={() => router.push('/tontine/create')}
           >
-            <Text style={styles.actionIcon}>➕</Text>
+            <Plus size={24} color={colors.greenDark} style={styles.actionIcon} />
             <Text style={styles.actionLabel}>Créer</Text>
           </TouchableOpacity>
           <TouchableOpacity 
             style={styles.actionButton}
             onPress={() => router.push('/tontine/join')}
           >
-            <Text style={styles.actionIcon}>🔗</Text>
+            <Link size={24} color={colors.greenDark} style={styles.actionIcon} />
             <Text style={styles.actionLabel}>Rejoindre</Text>
           </TouchableOpacity>
           <TouchableOpacity 
             style={styles.actionButton}
             onPress={() => router.push('/cotisation/pay')}
           >
-            <Text style={styles.actionIcon}>💳</Text>
+            <CreditCard size={24} color={colors.greenDark} style={styles.actionIcon} />
             <Text style={styles.actionLabel}>Payer</Text>
           </TouchableOpacity>
         </View>

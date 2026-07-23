@@ -12,14 +12,14 @@ import { ListSkeleton } from '../../components/Skeleton';
 export default function TontinesScreen() {
   const router = useRouter();
   const { tontines, setTontines, setLoading } = useStore();
-  const [loading, setLoadingLocal] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     loadTontines();
   }, []);
 
   const loadTontines = async () => {
-    setLoadingLocal(true);
+    setIsLoading(true);
     setLoading(true);
     try {
       const data = await tontineService.getTontines();
@@ -27,12 +27,12 @@ export default function TontinesScreen() {
     } catch (error) {
       Alert.alert('Erreur', 'Impossible de charger les tontines');
     } finally {
-      setLoadingLocal(false);
+      setIsLoading(false);
       setLoading(false);
     }
   };
 
-  if (loadingLocal) {
+  if (isLoading) {
     return (
       <View style={styles.container}>
         <ScrollView style={styles.content}>

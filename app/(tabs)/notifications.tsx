@@ -7,18 +7,19 @@ import { colors } from '../../constants/colors';
 import { fonts } from '../../constants/typography';
 import { ListSkeleton } from '../../components/Skeleton';
 import { EmptyState } from '../../components/EmptyState';
+import { Bell, CreditCard, RefreshCw, User as UserIcon, Settings, Megaphone } from 'lucide-react-native';
 
 export default function NotificationsScreen() {
   const router = useRouter();
   const { user, notifications, setNotifications, markNotificationAsRead, markAllNotificationsAsRead, setLoading } = useStore();
-  const [loading, setLoadingLocal] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     loadNotifications();
   }, []);
 
   const loadNotifications = async () => {
-    setLoadingLocal(true);
+    setIsLoading(true);
     setLoading(true);
     try {
       const data = await notificationService.getNotifications(user?.id || '1');
@@ -26,7 +27,7 @@ export default function NotificationsScreen() {
     } catch (error) {
       Alert.alert('Erreur', 'Impossible de charger les notifications');
     } finally {
-      setLoadingLocal(false);
+      setIsLoading(false);
       setLoading(false);
     }
   };
@@ -39,7 +40,7 @@ export default function NotificationsScreen() {
     markAllNotificationsAsRead();
   };
 
-  if (loadingLocal) {
+  if (isLoading) {
     return (
       <View style={styles.container}>
         <ScrollView style={styles.content}>
@@ -68,7 +69,7 @@ export default function NotificationsScreen() {
 
         {notifications.length === 0 ? (
           <EmptyState
-            icon="🔔"
+            icon={<Bell size={48} color={colors.textMuted} />}
             title="Aucune notification"
             message="Vous n'avez pas de nouvelles notifications pour le moment"
           />
@@ -107,11 +108,11 @@ export default function NotificationsScreen() {
 
 const getNotificationIcon = (type: string) => {
   switch (type) {
-    case 'payment': return '💳';
-    case 'tour': return '🔄';
-    case 'admin': return '👤';
-    case 'system': return '⚙️';
-    default: return '📢';
+    case 'payment': return <CreditCard size={24} color={colors.greenDark} />;
+    case 'tour': return <RefreshCw size={24} color={colors.greenDark} />;
+    case 'admin': return <UserIcon size={24} color={colors.greenDark} />;
+    case 'system': return <Settings size={24} color={colors.greenDark} />;
+    default: return <Megaphone size={24} color={colors.greenDark} />;
   }
 };
 

@@ -7,6 +7,8 @@ import { fonts } from '../../constants/typography';
 import { ScoreGauge } from '../../components/ScoreGauge';
 import { StatusBadge } from '../../components/StatusBadge';
 import { IconButton } from '../../components/IconButton';
+import { handleBack } from '../../utils/navigation';
+import { Phone, BarChart3 } from 'lucide-react-native';
 
 export default function MemberDetailScreen() {
   const router = useRouter();
@@ -27,7 +29,7 @@ export default function MemberDetailScreen() {
     <View style={styles.container}>
       <ScrollView style={styles.content}>
         <View style={styles.header}>
-          <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => router.back()} />
+          <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => handleBack(router)} />
           <Text style={styles.title}>Profil membre</Text>
           <View style={{ width: 44 }} />
         </View>
@@ -62,10 +64,12 @@ export default function MemberDetailScreen() {
 
         <View style={styles.actions}>
           <TouchableOpacity style={styles.actionButton}>
-            <Text style={styles.actionText}>📞 Contacter</Text>
+            <Phone size={20} color={colors.greenDark} />
+            <Text style={styles.actionText}>Contacter</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.actionButton}>
-            <Text style={styles.actionText}>📊 Voir l'historique</Text>
+            <BarChart3 size={20} color={colors.greenDark} />
+            <Text style={styles.actionText}>Voir l'historique</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -188,6 +192,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
   },
   actionText: {
     fontFamily: fonts.dmSans.medium,

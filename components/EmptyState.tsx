@@ -4,7 +4,7 @@ import { colors } from '../constants/colors';
 import { fonts } from '../constants/typography';
 
 interface EmptyStateProps {
-  icon?: string;
+  icon?: React.ReactNode;
   title: string;
   message?: string;
 }
@@ -16,7 +16,11 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.icon}>{icon}</Text>
+      {typeof icon === 'string' ? (
+        <Text style={styles.icon}>{icon}</Text>
+      ) : (
+        <View style={styles.iconContainer}>{icon}</View>
+      )}
       <Text style={styles.title}>{title}</Text>
       {message && <Text style={styles.message}>{message}</Text>}
     </View>
@@ -32,6 +36,9 @@ const styles = StyleSheet.create({
   },
   icon: {
     fontSize: 64,
+    marginBottom: 16,
+  },
+  iconContainer: {
     marginBottom: 16,
   },
   title: {

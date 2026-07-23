@@ -12,27 +12,28 @@ import { MemberRow } from '../../components/MemberRow';
 import { PrimaryButton } from '../../components/PrimaryButton';
 import { IconButton } from '../../components/IconButton';
 import { ListSkeleton } from '../../components/Skeleton';
+import { handleBack } from '../../utils/navigation';
 
 export default function TontineDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
   const { setSelectedTontine, members, setMembers, tours, setTours, setLoading } = useStore();
   const [tontine, setTontine] = useState<Tontine | null>(null);
-  const [loading, setLoadingLocal] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     loadTontineData();
   }, [id]);
 
   const loadTontineData = async () => {
-    setLoadingLocal(true);
+    setIsLoading(true);
     setLoading(true);
     try {
       const tontineData = await tontineService.getTontineById(id as string);
       if (tontineData) {
         setTontine(tontineData);
         setSelectedTontine(tontineData);
-        
+
         const [membersData, toursData] = await Promise.all([
           tontineService.getMembers(tontineData.id),
           tontineService.getTours(tontineData.id),
@@ -43,17 +44,17 @@ export default function TontineDetailScreen() {
     } catch (error) {
       Alert.alert('Erreur', 'Impossible de charger les détails de la tontine');
     } finally {
-      setLoadingLocal(false);
+      setIsLoading(false);
       setLoading(false);
     }
   };
 
-  if (loadingLocal || !tontine) {
+  if (isLoading || !tontine) {
     return (
       <View style={styles.container}>
         <ScrollView style={styles.content}>
           <View style={styles.header}>
-            <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => router.back()} />
+            <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => handleBack(router)} />
             <Text style={styles.title}>Détail Tontine</Text>
           </View>
           <ListSkeleton count={3} />
@@ -66,7 +67,7 @@ export default function TontineDetailScreen() {
     <View style={styles.container}>
       <ScrollView style={styles.content}>
         <View style={styles.header}>
-          <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => router.back()} />
+          <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => handleBack(router)} />
           <Text style={styles.title}>{tontine.name}</Text>
           <View style={{ width: 44 }} />
         </View>

@@ -5,6 +5,7 @@ import { colors } from '../constants/colors';
 import { fonts } from '../constants/typography';
 import { AmountText } from './AmountText';
 import { StatusBadge } from './StatusBadge';
+import { Wallet, Briefcase, Users, BookOpen } from 'lucide-react-native';
 
 interface TontineCardProps {
   tontine: Tontine;
@@ -14,11 +15,11 @@ interface TontineCardProps {
 export const TontineCard: React.FC<TontineCardProps> = ({ tontine, onPress }) => {
   const getThemeIcon = (theme: string) => {
     switch (theme) {
-      case 'famille': return '👨‍👩‍👧‍👦';
-      case 'business': return '💼';
-      case 'education': return '📚';
-      case 'epargne': return '💰';
-      default: return '💰';
+      case 'famille': return <Users size={32} color={colors.greenDark} />;
+      case 'business': return <Briefcase size={32} color={colors.greenDark} />;
+      case 'education': return <BookOpen size={32} color={colors.greenDark} />;
+      case 'epargne': return <Wallet size={32} color={colors.greenDark} />;
+      default: return <Wallet size={32} color={colors.greenDark} />;
     }
   };
   
@@ -27,7 +28,7 @@ export const TontineCard: React.FC<TontineCardProps> = ({ tontine, onPress }) =>
   return (
     <TouchableOpacity style={styles.container} onPress={onPress} activeOpacity={0.8}>
       <View style={styles.header}>
-        <Text style={styles.icon}>{getThemeIcon(tontine.theme)}</Text>
+        <View style={styles.icon}>{getThemeIcon(tontine.theme)}</View>
         <View style={styles.headerInfo}>
           <Text style={styles.name} numberOfLines={1}>{tontine.name}</Text>
           <Text style={styles.members}>{tontine.memberCount}/{tontine.maxMembers} membres</Text>
@@ -69,7 +70,6 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   icon: {
-    fontSize: 32,
     marginRight: 12,
   },
   headerInfo: {

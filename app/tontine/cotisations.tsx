@@ -9,12 +9,13 @@ import { fonts } from '../../constants/typography';
 import { AmountText } from '../../components/AmountText';
 import { StatusBadge } from '../../components/StatusBadge';
 import { IconButton } from '../../components/IconButton';
+import { handleBack } from '../../utils/navigation';
 import { ListSkeleton } from '../../components/Skeleton';
 
 export default function CotisationsScreen() {
   const router = useRouter();
   const { user, selectedTontine, cotisations, setCotisations, setLoading } = useStore();
-  const [loading, setLoadingLocal] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     loadCotisations();
@@ -22,7 +23,7 @@ export default function CotisationsScreen() {
 
   const loadCotisations = async () => {
     if (!selectedTontine) return;
-    setLoadingLocal(true);
+    setIsLoading(true);
     setLoading(true);
     try {
       const data = await cotisationService.getCotisationsByTontine(selectedTontine.id);
@@ -30,17 +31,17 @@ export default function CotisationsScreen() {
     } catch (error) {
       console.error('Error loading cotisations:', error);
     } finally {
-      setLoadingLocal(false);
+      setIsLoading(false);
       setLoading(false);
     }
   };
 
-  if (loadingLocal) {
+  if (isLoading) {
     return (
       <View style={styles.container}>
         <ScrollView style={styles.content}>
           <View style={styles.header}>
-            <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => router.back()} />
+            <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => handleBack(router)} />
             <Text style={styles.title}>Cotisations</Text>
             <View style={{ width: 44 }} />
           </View>
@@ -54,7 +55,7 @@ export default function CotisationsScreen() {
     <View style={styles.container}>
       <ScrollView style={styles.content}>
         <View style={styles.header}>
-          <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => router.back()} />
+          <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => handleBack(router)} />
           <Text style={styles.title}>Historique des cotisations</Text>
           <View style={{ width: 44 }} />
         </View>

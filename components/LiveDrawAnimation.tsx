@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import { colors } from '../constants/colors';
 import { fonts } from '../constants/typography';
+import { PartyPopper } from 'lucide-react-native';
 
 interface LiveDrawAnimationProps {
   hash: string;
@@ -71,7 +72,7 @@ export const LiveDrawAnimation: React.FC<LiveDrawAnimationProps> = ({ hash, onCo
       ) : (
         <View style={styles.resultContainer}>
           <Animated.View style={[styles.resultCircle, { transform: [{ scale: scaleAnim }, { rotate: spin }] }]}>
-            <Text style={styles.resultIcon}>🎉</Text>
+            <PartyPopper size={48} color={colors.greenDark} />
           </Animated.View>
           <Text style={styles.resultLabel}>Bénéficiaire:</Text>
           <Text style={styles.result}>{result}</Text>
@@ -134,7 +135,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   resultIcon: {
-    fontSize: 48,
+    // Not used anymore - icon component handles its own size
   },
   resultLabel: {
     fontFamily: fonts.dmSans.regular,

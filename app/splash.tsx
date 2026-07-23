@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useStore } from '../../store/useStore';
-import { colors } from '../../constants/colors';
-import { fonts } from '../../constants/typography';
+import { useStore } from '../store/useStore';
+import { colors } from '../constants/colors';
+import { fonts } from '../constants/typography';
+import { Wallet } from 'lucide-react-native';
 
 export default function SplashScreen() {
   const router = useRouter();
@@ -13,12 +14,12 @@ export default function SplashScreen() {
     const timer = setTimeout(() => {
       if (isOnboarded) {
         if (isAuthenticated) {
-          router.replace('/(tabs)');
+          router.replace('/(tabs)/index');
         } else {
-          router.replace('/(auth)');
+          router.replace('auth-choice');
         }
       } else {
-        router.replace('/(onboarding)/slides');
+        router.replace('slides');
       }
     }, 2000);
 
@@ -28,7 +29,7 @@ export default function SplashScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>
-        <Text style={styles.logo}>💰</Text>
+        <Wallet size={80} color={colors.greenLight} style={styles.logo} />
         <Text style={styles.title}>RistoCash</Text>
         <Text style={styles.subtitle}>Épargne collective, confiance partagée</Text>
       </View>

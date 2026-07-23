@@ -6,6 +6,7 @@ import { colors } from '../../constants/colors';
 import { fonts } from '../../constants/typography';
 import { MemberRow } from '../../components/MemberRow';
 import { IconButton } from '../../components/IconButton';
+import { handleBack } from '../../utils/navigation';
 
 export default function MembersScreen() {
   const router = useRouter();
@@ -15,7 +16,7 @@ export default function MembersScreen() {
     <View style={styles.container}>
       <ScrollView style={styles.content}>
         <View style={styles.header}>
-          <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => router.back()} />
+          <IconButton icon={<Text style={styles.backIcon}>‹</Text>} onPress={() => handleBack(router)} />
           <Text style={styles.title}>Membres</Text>
           <View style={{ width: 44 }} />
         </View>

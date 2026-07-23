@@ -8,25 +8,26 @@ import { fonts } from '../../constants/typography';
 import { ScoreGauge } from '../../components/ScoreGauge';
 import { AmountText } from '../../components/AmountText';
 import { ListSkeleton } from '../../components/Skeleton';
+import { Trophy, Check, AlertTriangle, Ban, User, Lock, BarChart3, FileText, HelpCircle } from 'lucide-react-native';
 
 export default function ProfileScreen() {
   const router = useRouter();
   const { user, setUser, logout } = useStore();
-  const [loading, setLoadingLocal] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     loadUser();
   }, []);
 
   const loadUser = async () => {
-    setLoadingLocal(true);
+    setIsLoading(true);
     try {
       const userData = await userService.getCurrentUser();
       setUser(userData);
     } catch (error) {
       Alert.alert('Erreur', 'Impossible de charger le profil');
     } finally {
-      setLoadingLocal(false);
+      setIsLoading(false);
     }
   };
 
@@ -42,14 +43,14 @@ export default function ProfileScreen() {
   };
 
   const getScoreTierInfo = (score: number) => {
-    if (score >= 90) return { label: 'Excellent', color: colors.greenDark, badge: '🏆' };
-    if (score >= 75) return { label: 'Fiable', color: colors.greenMid, badge: '✅' };
-    if (score >= 60) return { label: 'Acceptable', color: colors.yellow, badge: '⚠️' };
-    if (score >= 40) return { label: 'Risqué', color: colors.yellowLight, badge: '⚠️' };
-    return { label: 'Bloqué', color: colors.redSoft, badge: '🚫' };
+    if (score >= 90) return { label: 'Excellent', color: colors.greenDark, badge: <Trophy size={20} color={colors.greenDark} /> };
+    if (score >= 75) return { label: 'Fiable', color: colors.greenMid, badge: <Check size={20} color={colors.greenMid} /> };
+    if (score >= 60) return { label: 'Acceptable', color: colors.yellow, badge: <AlertTriangle size={20} color={colors.yellow} /> };
+    if (score >= 40) return { label: 'Risqué', color: colors.yellowLight, badge: <AlertTriangle size={20} color={colors.yellowLight} /> };
+    return { label: 'Bloqué', color: colors.redSoft, badge: <Ban size={20} color={colors.redSoft} /> };
   };
 
-  if (loadingLocal || !user) {
+  if (isLoading || !user) {
     return (
       <View style={styles.container}>
         <ScrollView style={styles.content}>
@@ -134,31 +135,31 @@ export default function ProfileScreen() {
           <Text style={styles.sectionTitle}>Paramètres</Text>
           
           <TouchableOpacity style={styles.menuItem}>
-            <Text style={styles.menuIcon}>👤</Text>
+            <User size={24} color={colors.greenDark} style={styles.menuIcon} />
             <Text style={styles.menuLabel}>Informations personnelles</Text>
             <Text style={styles.menuArrow}>›</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.menuItem}>
-            <Text style={styles.menuIcon}>🔒</Text>
+            <Lock size={24} color={colors.greenDark} style={styles.menuIcon} />
             <Text style={styles.menuLabel}>Sécurité</Text>
             <Text style={styles.menuArrow}>›</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.menuItem}>
-            <Text style={styles.menuIcon}>📜</Text>
+            <FileText size={24} color={colors.greenDark} style={styles.menuIcon} />
             <Text style={styles.menuLabel}>Historique des tontines</Text>
             <Text style={styles.menuArrow}>›</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.menuItem}>
-            <Text style={styles.menuIcon}>📊</Text>
+            <BarChart3 size={24} color={colors.greenDark} style={styles.menuIcon} />
             <Text style={styles.menuLabel}>Journal d'activité</Text>
             <Text style={styles.menuArrow}>›</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.menuItem}>
-            <Text style={styles.menuIcon}>❓</Text>
+            <HelpCircle size={24} color={colors.greenDark} style={styles.menuIcon} />
             <Text style={styles.menuLabel}>Aide et support</Text>
             <Text style={styles.menuArrow}>›</Text>
           </TouchableOpacity>

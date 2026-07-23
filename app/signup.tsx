@@ -1,50 +1,57 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TextInput, ScrollView, Alert, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TextInput, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
-import { authService } from '../../services/authService';
-import { useStore } from '../../store/useStore';
-import { colors } from '../../constants/colors';
-import { fonts } from '../../constants/typography';
-import { PrimaryButton } from '../../components/PrimaryButton';
+import { authService } from '../services/authService';
+import { useStore } from '../store/useStore';
+import { colors } from '../constants/colors';
+import { fonts } from '../constants/typography';
+import { PrimaryButton } from '../components/PrimaryButton';
 
-export default function LoginScreen() {
+export default function SignupScreen() {
   const router = useRouter();
   const { setUser, setAuthenticated } = useStore();
+  const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async () => {
-    if (!phone || !password) {
+  const handleSignup = async () => {
+    if (!name || !phone || !email || !password) {
       Alert.alert('Erreur', 'Veuillez remplir tous les champs');
       return;
     }
 
     setLoading(true);
     try {
-      const user = await authService.login({ phone, password });
+      const user = await authService.signup({ name, phone, email, password });
       setUser(user);
-      setAuthenticated(true);
-      router.replace('/(tabs)');
+      router.push('verify');
     } catch (error) {
-      Alert.alert('Erreur', 'Identifiants incorrects');
+      Alert.alert('Erreur', 'Une erreur est survenue lors de l\'inscription');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleForgotPassword = () => {
-    Alert.alert('Récupération', 'Un code de récupération sera envoyé à votre numéro');
-  };
-
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Connexion</Text>
-        <Text style={styles.subtitle}>Accédez à votre espace RistoCash</Text>
+        <Text style={styles.title}>Créer un compte</Text>
+        <Text style={styles.subtitle}>Rejoignez RistoCash en quelques secondes</Text>
       </View>
 
       <View style={styles.form}>
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Nom complet</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Jean-Pierre Mbemba"
+            value={name}
+            onChangeText={setName}
+          />
+        </View>
+
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Téléphone</Text>
           <TextInput
@@ -53,6 +60,18 @@ export default function LoginScreen() {
             value={phone}
             onChangeText={setPhone}
             keyboardType="phone-pad"
+          />
+        </View>
+
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Email</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="jp.mbemba@email.com"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
           />
         </View>
 
@@ -67,20 +86,16 @@ export default function LoginScreen() {
           />
         </View>
 
-        <TouchableOpacity onPress={handleForgotPassword} style={styles.forgot}>
-          <Text style={styles.forgotText}>Mot de passe oublié ?</Text>
-        </TouchableOpacity>
-
         <PrimaryButton 
-          title="Se connecter" 
-          onPress={handleLogin}
+          title="S'inscrire" 
+          onPress={handleSignup}
           loading={loading}
           style={styles.button}
         />
       </View>
 
-      <TouchableOpacity onPress={() => router.push('/(auth)/signup')} style={styles.signupLink}>
-        <Text style={styles.signupText}>Pas de compte ? Créer un compte</Text>
+      <TouchableOpacity onPress={() => router.canGoBack() ? router.back() : router.replace('/(auth)/index')} style={styles.loginLink}>
+        <Text style={styles.loginText}>Déjà un compte ? Se connecter</Text>
       </TouchableOpacity>
     </ScrollView>
   );
@@ -129,24 +144,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.textDark,
   },
-  forgot: {
-    alignSelf: 'flex-end',
-    marginBottom: 16,
-  },
-  forgotText: {
-    fontFamily: fonts.dmSans.medium,
-    fontSize: 12,
-    color: colors.textMuted,
-    fontWeight: '500',
-  },
   button: {
     marginTop: 8,
   },
-  signupLink: {
+  loginLink: {
     padding: 24,
     alignItems: 'center',
   },
-  signupText: {
+  loginText: {
     fontFamily: fonts.dmSans.medium,
     fontSize: 14,
     color: colors.greenDark,

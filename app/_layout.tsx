@@ -28,7 +28,12 @@ export default function RootLayout() {
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      {/* Group routes are automatically included by folder structure */}
+      <Stack.Screen name="splash" options={{ headerShown: false }} />
+      <Stack.Screen name="slides" options={{ headerShown: false }} />
+      <Stack.Screen name="auth-choice" options={{ headerShown: false }} />
+      <Stack.Screen name="login" options={{ headerShown: false }} />
+      <Stack.Screen name="signup" options={{ headerShown: false }} />
+      <Stack.Screen name="verify" options={{ headerShown: false }} />
       <Stack.Screen name="tontine/[id]" options={{ headerShown: false }} />
       <Stack.Screen name="tontine/create" options={{ headerShown: false }} />
       <Stack.Screen name="tontine/join" options={{ headerShown: false }} />
